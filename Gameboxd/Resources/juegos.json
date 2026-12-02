@@ -1,0 +1,445 @@
+[
+  {
+    "id": 1,
+    "titulo": "The Legend of Zelda: Breath of the Wild",
+    "desarrollador": "Nintendo",
+    "genero": "Aventura",
+    "anio": 2017,
+    "plataformas": [
+      "Nintendo Switch",
+      "Wii U"
+    ],
+    "portada": "leaf.fill",
+    "steamId": null,
+    "rawgSlug": "the-legend-of-zelda-breath-of-the-wild",
+    "calificacionIGN": 10,
+    "imagenRAWG": "https://media.rawg.io/media/resize/640/-/games/cc1/cc196a5ad763955d6532cdba236f730c.jpg"
+  },
+  {
+    "id": 2,
+    "titulo": "Elden Ring",
+    "desarrollador": "FromSoftware",
+    "genero": "RPG",
+    "anio": 2022,
+    "plataformas": [
+      "PC",
+      "PlayStation 5",
+      "Xbox Series X|S"
+    ],
+    "portada": "crown.fill",
+    "steamId": 1245620,
+    "rawgSlug": "elden-ring",
+    "calificacionIGN": 10,
+    "imagenRAWG": null
+  },
+  {
+    "id": 3,
+    "titulo": "Hollow Knight",
+    "desarrollador": "Team Cherry",
+    "genero": "Metroidvania",
+    "anio": 2017,
+    "plataformas": [
+      "PC",
+      "Nintendo Switch",
+      "PlayStation 4"
+    ],
+    "portada": "moon.stars.fill",
+    "steamId": 367520,
+    "rawgSlug": "hollow-knight",
+    "calificacionIGN": 9.4,
+    "imagenRAWG": null
+  },
+  {
+    "id": 4,
+    "titulo": "Celeste",
+    "desarrollador": "Maddy Makes Games",
+    "genero": "Plataformas",
+    "anio": 2018,
+    "plataformas": [
+      "PC",
+      "Nintendo Switch",
+      "PlayStation 4"
+    ],
+    "portada": "mountain.2.fill",
+    "steamId": 504230,
+    "rawgSlug": "celeste",
+    "calificacionIGN": 10,
+    "imagenRAWG": null
+  },
+  {
+    "id": 5,
+    "titulo": "Stardew Valley",
+    "desarrollador": "ConcernedApe",
+    "genero": "Simulación",
+    "anio": 2016,
+    "plataformas": [
+      "PC",
+      "Nintendo Switch",
+      "Móvil"
+    ],
+    "portada": "sun.max.fill",
+    "steamId": 413150,
+    "rawgSlug": "stardew-valley",
+    "calificacionIGN": 8.8,
+    "imagenRAWG": null
+  },
+  {
+    "id": 6,
+    "titulo": "Hades",
+    "desarrollador": "Supergiant Games",
+    "genero": "Roguelike",
+    "anio": 2020,
+    "plataformas": [
+      "PC",
+      "Nintendo Switch",
+      "PlayStation 5"
+    ],
+    "portada": "flame.fill",
+    "steamId": 1145360,
+    "rawgSlug": "hades-2018",
+    "calificacionIGN": 9,
+    "imagenRAWG": null
+  },
+  {
+    "id": 7,
+    "titulo": "Minecraft",
+    "desarrollador": "Mojang Studios",
+    "genero": "Sandbox",
+    "anio": 2011,
+    "plataformas": [
+      "PC",
+      "PlayStation 4",
+      "Xbox One",
+      "Nintendo Switch",
+      "Móvil"
+    ],
+    "portada": "cube.fill",
+    "steamId": null,
+    "rawgSlug": "minecraft",
+    "calificacionIGN": 9,
+    "imagenRAWG": "https://media.rawg.io/media/resize/640/-/games/b4e/b4e4c73d5aa4ec66bbf75375c4847a2b.jpg"
+  },
+  {
+    "id": 8,
+    "titulo": "The Witcher 3: Wild Hunt",
+    "desarrollador": "CD Projekt Red",
+    "genero": "RPG",
+    "anio": 2015,
+    "plataformas": [
+      "PC",
+      "PlayStation 5",
+      "Xbox Series X|S"
+    ],
+    "portada": "shield.fill",
+    "steamId": 292030,
+    "rawgSlug": "the-witcher-3-wild-hunt",
+    "calificacionIGN": 9.3,
+    "imagenRAWG": null
+  },
+  {
+    "id": 9,
+    "titulo": "Red Dead Redemption 2",
+    "desarrollador": "Rockstar Games",
+    "genero": "Acción",
+    "anio": 2018,
+    "plataformas": [
+      "PC",
+      "PlayStation 4",
+      "Xbox One"
+    ],
+    "portada": "figure.equestrian.sports",
+    "steamId": 1174180,
+    "rawgSlug": "red-dead-redemption-2",
+    "calificacionIGN": 10,
+    "imagenRAWG": null
+  },
+  {
+    "id": 10,
+    "titulo": "Portal 2",
+    "desarrollador": "Valve",
+    "genero": "Puzzle",
+    "anio": 2011,
+    "plataformas": [
+      "PC",
+      "PlayStation 3",
+      "Xbox 360"
+    ],
+    "portada": "circle.circle.fill",
+    "steamId": 620,
+    "rawgSlug": "portal-2",
+    "calificacionIGN": 9.5,
+    "imagenRAWG": null
+  },
+  {
+    "id": 11,
+    "titulo": "Super Mario Odyssey",
+    "desarrollador": "Nintendo",
+    "genero": "Plataformas",
+    "anio": 2017,
+    "plataformas": [
+      "Nintendo Switch"
+    ],
+    "portada": "star.fill",
+    "steamId": null,
+    "rawgSlug": "super-mario-odyssey",
+    "calificacionIGN": 10,
+    "imagenRAWG": "https://media.rawg.io/media/resize/640/-/games/267/267bd0dbc496f52692487d07d014c061.jpg"
+  },
+  {
+    "id": 12,
+    "titulo": "God of War",
+    "desarrollador": "Santa Monica Studio",
+    "genero": "Acción",
+    "anio": 2018,
+    "plataformas": [
+      "PC",
+      "PlayStation 4"
+    ],
+    "portada": "bolt.fill",
+    "steamId": 1593500,
+    "rawgSlug": "god-of-war-2",
+    "calificacionIGN": 10,
+    "imagenRAWG": null
+  },
+  {
+    "id": 13,
+    "titulo": "Cuphead",
+    "desarrollador": "Studio MDHR",
+    "genero": "Plataformas",
+    "anio": 2017,
+    "plataformas": [
+      "PC",
+      "Nintendo Switch",
+      "Xbox One"
+    ],
+    "portada": "cup.and.saucer.fill",
+    "steamId": 268910,
+    "rawgSlug": "cuphead",
+    "calificacionIGN": 8.8,
+    "imagenRAWG": null
+  },
+  {
+    "id": 14,
+    "titulo": "Outer Wilds",
+    "desarrollador": "Mobius Digital",
+    "genero": "Aventura",
+    "anio": 2019,
+    "plataformas": [
+      "PC",
+      "PlayStation 4",
+      "Xbox One"
+    ],
+    "portada": "globe.americas.fill",
+    "steamId": 753640,
+    "rawgSlug": "outer-wilds",
+    "calificacionIGN": 8.4,
+    "imagenRAWG": null
+  },
+  {
+    "id": 15,
+    "titulo": "Rocket League",
+    "desarrollador": "Psyonix",
+    "genero": "Deportes",
+    "anio": 2015,
+    "plataformas": [
+      "PC",
+      "PlayStation 5",
+      "Xbox Series X|S",
+      "Nintendo Switch"
+    ],
+    "portada": "car.fill",
+    "steamId": 252950,
+    "rawgSlug": "rocket-league",
+    "calificacionIGN": 9.3,
+    "imagenRAWG": null
+  },
+  {
+    "id": 16,
+    "titulo": "Baldur's Gate 3",
+    "desarrollador": "Larian Studios",
+    "genero": "RPG",
+    "anio": 2023,
+    "plataformas": [
+      "PC",
+      "PlayStation 5",
+      "Xbox Series X|S"
+    ],
+    "portada": "wand.and.stars",
+    "steamId": 1086940,
+    "rawgSlug": "baldurs-gate-3",
+    "calificacionIGN": 10,
+    "imagenRAWG": null
+  },
+  {
+    "id": 17,
+    "titulo": "Cyberpunk 2077",
+    "desarrollador": "CD Projekt Red",
+    "genero": "RPG",
+    "anio": 2020,
+    "plataformas": [
+      "PC",
+      "PlayStation 5",
+      "Xbox Series X|S"
+    ],
+    "portada": "cpu.fill",
+    "steamId": 1091500,
+    "rawgSlug": "cyberpunk-2077",
+    "calificacionIGN": 9,
+    "imagenRAWG": null
+  },
+  {
+    "id": 18,
+    "titulo": "Hades II",
+    "desarrollador": "Supergiant Games",
+    "genero": "Roguelike",
+    "anio": 2025,
+    "plataformas": [
+      "PC",
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "portada": "moon.fill",
+    "steamId": 1145350,
+    "rawgSlug": "hades-ii",
+    "calificacionIGN": 10,
+    "imagenRAWG": null
+  },
+  {
+    "id": 19,
+    "titulo": "Hollow Knight: Silksong",
+    "desarrollador": "Team Cherry",
+    "genero": "Metroidvania",
+    "anio": 2025,
+    "plataformas": [
+      "PC",
+      "Nintendo Switch",
+      "PlayStation 5",
+      "Xbox Series X|S"
+    ],
+    "portada": "ant.fill",
+    "steamId": 1030300,
+    "rawgSlug": "hollow-knight-silksong",
+    "calificacionIGN": 9,
+    "imagenRAWG": null
+  },
+  {
+    "id": 20,
+    "titulo": "Sekiro: Shadows Die Twice",
+    "desarrollador": "FromSoftware",
+    "genero": "Acción",
+    "anio": 2019,
+    "plataformas": [
+      "PC",
+      "PlayStation 4",
+      "Xbox One"
+    ],
+    "portada": "figure.fencing",
+    "steamId": 814380,
+    "rawgSlug": "sekiro",
+    "calificacionIGN": 9.5,
+    "imagenRAWG": null
+  },
+  {
+    "id": 21,
+    "titulo": "Persona 5 Royal",
+    "desarrollador": "Atlus",
+    "genero": "RPG",
+    "anio": 2019,
+    "plataformas": [
+      "PC",
+      "PlayStation 5",
+      "Nintendo Switch",
+      "Xbox Series X|S"
+    ],
+    "portada": "theatermasks.fill",
+    "steamId": 1687950,
+    "rawgSlug": "persona-5-royal",
+    "calificacionIGN": 10,
+    "imagenRAWG": null
+  },
+  {
+    "id": 22,
+    "titulo": "Disco Elysium",
+    "desarrollador": "ZA/UM",
+    "genero": "RPG",
+    "anio": 2019,
+    "plataformas": [
+      "PC",
+      "PlayStation 5",
+      "Nintendo Switch"
+    ],
+    "portada": "magnifyingglass",
+    "steamId": 632470,
+    "rawgSlug": "disco-elysium",
+    "calificacionIGN": 9.6,
+    "imagenRAWG": null
+  },
+  {
+    "id": 23,
+    "titulo": "Terraria",
+    "desarrollador": "Re-Logic",
+    "genero": "Sandbox",
+    "anio": 2011,
+    "plataformas": [
+      "PC",
+      "PlayStation 4",
+      "Xbox One",
+      "Nintendo Switch",
+      "Móvil"
+    ],
+    "portada": "tree.fill",
+    "steamId": 105600,
+    "rawgSlug": "terraria",
+    "calificacionIGN": null,
+    "imagenRAWG": null
+  },
+  {
+    "id": 24,
+    "titulo": "Undertale",
+    "desarrollador": "Toby Fox",
+    "genero": "RPG",
+    "anio": 2015,
+    "plataformas": [
+      "PC",
+      "PlayStation 4",
+      "Nintendo Switch"
+    ],
+    "portada": "heart.fill",
+    "steamId": 391540,
+    "rawgSlug": "undertale",
+    "calificacionIGN": 10,
+    "imagenRAWG": null
+  },
+  {
+    "id": 25,
+    "titulo": "The Legend of Zelda: Tears of the Kingdom",
+    "desarrollador": "Nintendo",
+    "genero": "Aventura",
+    "anio": 2023,
+    "plataformas": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "portada": "cloud.fill",
+    "steamId": null,
+    "rawgSlug": "the-legend-of-zelda-breath-of-the-wild-sequel",
+    "calificacionIGN": 10,
+    "imagenRAWG": "https://media.rawg.io/media/resize/640/-/games/556/55684bfd048706f4266d331d70050b37.jpg"
+  },
+  {
+    "id": 26,
+    "titulo": "Animal Crossing: New Horizons",
+    "desarrollador": "Nintendo",
+    "genero": "Simulación",
+    "anio": 2020,
+    "plataformas": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "portada": "house.fill",
+    "steamId": null,
+    "rawgSlug": "animal-crossing-2019",
+    "calificacionIGN": 9,
+    "imagenRAWG": "https://media.rawg.io/media/resize/640/-/games/42f/42fe1abd4d7c11ca92d93a0fb0f8662b.jpg"
+  }
+]
