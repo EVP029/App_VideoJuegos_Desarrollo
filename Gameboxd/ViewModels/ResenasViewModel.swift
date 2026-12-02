@@ -12,6 +12,7 @@ import Combine
 class ResenasViewModel: ObservableObject {
     @Published var resenasComunidad: [Resena] = []
     @Published var misResenas: [Resena] = []
+    @Published var juegosFavoritos: [Int] = [] // id de los juegos favoritos
     @Published var estaCargando = false
     @Published var mensajeError: String?
 
@@ -20,6 +21,7 @@ class ResenasViewModel: ObservableObject {
 
     init() {
         misResenas = almacenamiento.cargarResenas()
+        juegosFavoritos = almacenamiento.cargarFavoritos()
     }
 
     // Todas las reseñas, de la más nueva a la más vieja
@@ -32,7 +34,7 @@ class ResenasViewModel: ObservableObject {
     }
 
     var totalFavoritos: Int {
-        misResenas.filter { $0.esFavorita }.count
+        juegosFavoritos.count
     }
 
     func cargarResenasComunidad() async {
@@ -66,8 +68,16 @@ class ResenasViewModel: ObservableObject {
         !texto.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
+    // La reseña que el usuario ya escribió de un juego (nil si no tiene)
+    func miResena(de juego: Videojuego) -> Resena? {
+        misResenas.first { $0.juegoId == juego.id }
+    }
+
+    // Solo se puede escribir una reseña por juego
     func publicarResena(juego: Videojuego, usuario: String, calificacion: Int,
-                        texto: String, estado: EstadoJuego, horas: Int, esFavorita: Bool) {
+                        texto: String, estado: EstadoJuego, horas: Int) {
+        if miResena(de: juego) != nil { return }
+
         let nueva = Resena(
             juegoId: juego.id,
             usuario: usuario,
@@ -75,10 +85,21 @@ class ResenasViewModel: ObservableObject {
             texto: texto.trimmingCharacters(in: .whitespacesAndNewlines),
             estado: estado,
             fecha: Date(),
-            esFavorita: esFavorita,
+            esFavorita: false, // los favoritos ahora se guardan aparte
             horas: max(horas, 0)
         )
         misResenas.insert(nueva, at: 0)
+        almacenamiento.guardarResenas(misResenas)
+    }
+
+    func editarResena(_ resena: Resena, calificacion: Int, texto: String,
+                      estado: EstadoJuego, horas: Int) {
+        guard let indice = misResenas.firstIndex(where: { $0.id == resena.id }) else { return }
+
+        misResenas[indice].calificacion = calificacion
+        misResenas[indice].texto = texto.trimmingCharacters(in: .whitespacesAndNewlines)
+        misResenas[indice].estado = estado
+        misResenas[indice].horas = max(horas, 0)
         almacenamiento.guardarResenas(misResenas)
     }
 
@@ -92,8 +113,28 @@ class ResenasViewModel: ObservableObject {
         misResenas.contains { $0.id == resena.id }
     }
 
-    // Reseñas del usuario que marcó como favoritas
-    var misFavoritas: [Resena] {
-        misResenas.filter { $0.esFavorita }
+    // MARK: - Favoritos
+
+    func esFavorito(_ juego: Videojuego) -> Bool {
+        juegosFavoritos.contains(juego.id)
+    }
+
+    // Si ya era favorito lo quita, si no lo agrega
+    func cambiarFavorito(_ juego: Videojuego) {
+        if esFavorito(juego) {
+            juegosFavoritos.removeAll { $0 == juego.id }
+        } else {
+            juegosFavoritos.append(juego.id)
+        }
+        almacenamiento.guardarFavoritos(juegosFavoritos)
+    }
+
+    // Para dibujar el corazón en una reseña:
+    // en las del usuario depende de sus favoritos, en las demás viene del JSON
+    func tieneCorazon(_ resena: Resena) -> Bool {
+        if esMia(resena) {
+            return juegosFavoritos.contains(resena.juegoId)
+        }
+        return resena.esFavorita
     }
 }

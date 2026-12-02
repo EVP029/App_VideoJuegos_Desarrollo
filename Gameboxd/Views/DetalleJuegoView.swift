@@ -19,17 +19,7 @@ struct DetalleJuegoView: View {
 
                 seccionCriticas
 
-                NavigationLink {
-                    NuevaResenaView(juego: juego)
-                } label: {
-                    Label("Escribir reseña", systemImage: "square.and.pencil")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(Color.accentColor)
-                        .foregroundStyle(.white)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                }
+                botones
 
                 Text("Reseñas de Gameboxd")
                     .font(.title2.bold())
@@ -49,6 +39,39 @@ struct DetalleJuegoView: View {
         .task {
             await resenasVM.cargarResenasComunidad()
             await steamVM.cargarResenas(de: juego)
+        }
+    }
+
+    // Botón de reseña (escribir o editar) y botón de favorito
+    private var botones: some View {
+        let miResena = resenasVM.miResena(de: juego)
+        let esFavorito = resenasVM.esFavorito(juego)
+
+        return HStack(spacing: 10) {
+            NavigationLink {
+                NuevaResenaView(juego: juego, resenaExistente: miResena)
+            } label: {
+                Label(miResena == nil ? "Escribir reseña" : "Editar mi reseña",
+                      systemImage: miResena == nil ? "square.and.pencil" : "pencil")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(Color.accentColor)
+                    .foregroundStyle(.white)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+            }
+
+            Button {
+                resenasVM.cambiarFavorito(juego)
+            } label: {
+                Label(esFavorito ? "Favorito" : "Agregar",
+                      systemImage: esFavorito ? "heart.fill" : "heart")
+                    .font(.headline)
+                    .padding()
+                    .background(Color.gray.opacity(0.25))
+                    .foregroundStyle(esFavorito ? .pink : .white)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+            }
         }
     }
 

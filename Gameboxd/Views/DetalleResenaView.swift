@@ -17,6 +17,11 @@ struct DetalleResenaView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var mostrarConfirmacion = false
 
+    // La versión más nueva de la reseña (por si se editó)
+    private var resenaActual: Resena {
+        resenasVM.misResenas.first { $0.id == resena.id } ?? resena
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
@@ -41,27 +46,27 @@ struct DetalleResenaView: View {
                     VStack(alignment: .leading) {
                         Text("Reseña de \(perfilVM.usuario.nombreUsuario)")
                             .font(.subheadline.bold())
-                        Text(resena.fecha.formatted(date: .long, time: .omitted))
+                        Text(resenaActual.fecha.formatted(date: .long, time: .omitted))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                 }
 
                 HStack {
-                    EstrellasView(calificacion: resena.calificacion, tamano: .title3)
-                    if resena.esFavorita {
+                    EstrellasView(calificacion: resenaActual.calificacion, tamano: .title3)
+                    if resenasVM.esFavorito(juego) {
                         Image(systemName: "heart.fill")
                             .font(.title3)
                             .foregroundStyle(.pink)
                     }
                 }
 
-                Text(resena.texto)
+                Text(resenaActual.texto)
                     .font(.body)
 
                 HStack(spacing: 20) {
-                    Label(resena.estado.rawValue, systemImage: resena.estado.icono)
-                    Label("\(resena.horas) h jugadas", systemImage: "clock")
+                    Label(resenaActual.estado.rawValue, systemImage: resenaActual.estado.icono)
+                    Label("\(resenaActual.horas) h jugadas", systemImage: "clock")
                 }
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
@@ -74,6 +79,18 @@ struct DetalleResenaView: View {
                         .frame(maxWidth: .infinity)
                         .padding()
                         .background(Color.accentColor)
+                        .foregroundStyle(.white)
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                }
+
+                NavigationLink {
+                    NuevaResenaView(juego: juego, resenaExistente: resenaActual)
+                } label: {
+                    Label("Editar reseña", systemImage: "pencil")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(Color.gray.opacity(0.25))
                         .foregroundStyle(.white)
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
@@ -93,7 +110,7 @@ struct DetalleResenaView: View {
         .confirmationDialog("¿Borrar esta reseña?", isPresented: $mostrarConfirmacion,
                             titleVisibility: .visible) {
             Button("Borrar", role: .destructive) {
-                resenasVM.eliminarResena(resena)
+                resenasVM.eliminarResena(resenaActual)
                 dismiss()
             }
         }

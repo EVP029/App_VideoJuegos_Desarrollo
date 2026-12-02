@@ -26,14 +26,15 @@ enum EstadoJuego: String, Codable, CaseIterable, Identifiable {
 }
 
 // Una reseña escrita por un usuario sobre un videojuego.
+// Algunos datos son "var" porque el usuario puede editar su reseña.
 struct Resena: Identifiable, Codable {
     var id = UUID()
     let juegoId: Int
     let usuario: String
-    let calificacion: Int // de 1 a 5 estrellas
-    let texto: String
-    let estado: EstadoJuego
+    var calificacion: Int // de 1 a 5 estrellas
+    var texto: String
+    var estado: EstadoJuego
     let fecha: Date
     let esFavorita: Bool
-    let horas: Int
+    var horas: Int
 }

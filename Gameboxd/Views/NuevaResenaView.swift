@@ -2,13 +2,14 @@
 //  NuevaResenaView.swift
 //  Gameboxd
 //
-//  Pantalla 3: escribir una reseña de un juego.
+//  Pantalla 3: escribir una reseña de un juego, o editar la que ya se escribió.
 //
 
 import SwiftUI
 
 struct NuevaResenaView: View {
     let juego: Videojuego
+    var resenaExistente: Resena? = nil // si no es nil, se está editando
     @EnvironmentObject var resenasVM: ResenasViewModel
     @EnvironmentObject var perfilVM: PerfilViewModel
     @Environment(\.dismiss) private var dismiss
@@ -18,7 +19,7 @@ struct NuevaResenaView: View {
     @State private var texto = ""
     @State private var estado: EstadoJuego = .completado
     @State private var horas = 0
-    @State private var esFavorita = false
+    @State private var yaCargo = false
 
     var body: some View {
         Form {
@@ -55,8 +56,6 @@ struct NuevaResenaView: View {
                         .multilineTextAlignment(.trailing)
                         .frame(width: 80)
                 }
-
-                Toggle("Marcar como favorito", isOn: $esFavorita)
             }
 
             Section("Tu opinión") {
@@ -64,28 +63,53 @@ struct NuevaResenaView: View {
                     .frame(minHeight: 120)
             }
         }
-        .navigationTitle("Reseñar")
+        .navigationTitle(resenaExistente == nil ? "Reseñar" : "Editar reseña")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
-                Button("Publicar") {
+                Button(resenaExistente == nil ? "Publicar" : "Guardar") {
                     publicar()
                 }
                 .disabled(!resenasVM.esTextoValido(texto))
             }
         }
+        .onAppear {
+            cargarResenaExistente()
+        }
+    }
+
+    // Si se está editando, llena el formulario con los datos que ya tenía
+    private func cargarResenaExistente() {
+        if yaCargo { return }
+        yaCargo = true
+
+        if let resena = resenaExistente {
+            calificacion = resena.calificacion
+            texto = resena.texto
+            estado = resena.estado
+            horas = resena.horas
+        }
     }
 
     private func publicar() {
-        resenasVM.publicarResena(
-            juego: juego,
-            usuario: perfilVM.usuario.nombreUsuario,
-            calificacion: calificacion,
-            texto: texto,
-            estado: estado,
-            horas: horas,
-            esFavorita: esFavorita
-        )
+        if let resena = resenaExistente {
+            resenasVM.editarResena(
+                resena,
+                calificacion: calificacion,
+                texto: texto,
+                estado: estado,
+                horas: horas
+            )
+        } else {
+            resenasVM.publicarResena(
+                juego: juego,
+                usuario: perfilVM.usuario.nombreUsuario,
+                calificacion: calificacion,
+                texto: texto,
+                estado: estado,
+                horas: horas
+            )
+        }
         dismiss()
     }
 }

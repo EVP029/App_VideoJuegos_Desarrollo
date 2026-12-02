@@ -41,7 +41,7 @@ struct PerfilView: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
                         }
 
-                        if !resenasVM.misFavoritas.isEmpty {
+                        if !resenasVM.juegosFavoritos.isEmpty {
                             seccionFavoritos
                         }
 
@@ -110,10 +110,10 @@ struct PerfilView: View {
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
-                    ForEach(resenasVM.misFavoritas) { resena in
-                        if let juego = juegosVM.juego(conId: resena.juegoId) {
+                    ForEach(resenasVM.juegosFavoritos, id: \.self) { id in
+                        if let juego = juegosVM.juego(conId: id) {
                             NavigationLink {
-                                DetalleResenaView(resena: resena, juego: juego)
+                                DetalleJuegoView(juego: juego)
                             } label: {
                                 PortadaJuego(juego: juego, ancho: 80)
                             }

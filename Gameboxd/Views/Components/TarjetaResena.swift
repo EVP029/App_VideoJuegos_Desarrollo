@@ -46,7 +46,7 @@ struct TarjetaResena: View {
 
                 Spacer()
 
-                if resena.esFavorita {
+                if resenasVM.tieneCorazon(resena) {
                     Image(systemName: "heart.fill")
                         .foregroundStyle(.pink)
                 }

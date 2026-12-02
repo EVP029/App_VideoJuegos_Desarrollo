@@ -11,12 +11,13 @@ struct CeldaResena: View {
     let juego: Videojuego
     let resena: Resena
     var ancho: CGFloat = 105
+    @EnvironmentObject var resenasVM: ResenasViewModel
 
     var body: some View {
         VStack(spacing: 4) {
             PortadaJuego(juego: juego, ancho: ancho)
                 .overlay(alignment: .topTrailing) {
-                    if resena.esFavorita {
+                    if resenasVM.tieneCorazon(resena) {
                         Image(systemName: "heart.fill")
                             .font(.caption)
                             .foregroundStyle(.pink)

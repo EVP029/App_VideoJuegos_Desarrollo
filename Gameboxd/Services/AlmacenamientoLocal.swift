@@ -11,6 +11,7 @@ struct AlmacenamientoLocal {
     private let defaults = UserDefaults.standard
     private let claveResenas = "misResenas"
     private let claveUsuario = "usuario"
+    private let claveFavoritos = "juegosFavoritos"
 
     // MARK: - Reseñas
 
@@ -26,6 +27,16 @@ struct AlmacenamientoLocal {
             return []
         }
         return resenas
+    }
+
+    // MARK: - Favoritos (se guardan los id de los juegos)
+
+    func guardarFavoritos(_ ids: [Int]) {
+        defaults.set(ids, forKey: claveFavoritos)
+    }
+
+    func cargarFavoritos() -> [Int] {
+        defaults.array(forKey: claveFavoritos) as? [Int] ?? []
     }
 
     // MARK: - Usuario
